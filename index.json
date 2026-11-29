@@ -148,19 +148,19 @@
    "needs_setup": false,
    "versions": [
     {
-     "version": "1.0.2",
+     "version": "1.0.3",
      "lua_api": 1,
-     "commit": "e39b174e167935bab0b545dbf3193073fc63eed6",
+     "commit": "452440677471a8a989a3b96cc1efe467ec2fba27",
      "files": [
       {
        "path": "app.json",
        "size": 237,
-       "sha256": "0ddab416a14103814d1428c45235dc26e67165f5fbe7706c0a2a07a9b2632ee7"
+       "sha256": "0599c633cc23d7b5c5941bf71eae1cb9d9893fb60b6a9dda4ad6566a4aeb15f2"
       },
       {
        "path": "main.lua",
-       "size": 6203,
-       "sha256": "c893be05ba7d877fd199e9282598250ca50eb478da8d60bd4ef3ad19ec339176"
+       "size": 6535,
+       "sha256": "f0447ff093b9aa9e1129e421989081716a7e915e17c360f999f71c4bb844ecf3"
       }
      ],
      "other_files": [
