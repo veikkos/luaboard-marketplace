@@ -9,14 +9,14 @@
    "needs_setup": true,
    "versions": [
     {
-     "version": "1.2.0",
+     "version": "1.2.1",
      "lua_api": 1,
-     "commit": "a79de8857f4358c479b2e3c3a1d6cac3f1f66728",
+     "commit": "375f3cbfe7f1ad1045c1c7e2db66099742f7f8a1",
      "files": [
       {
        "path": "app.json",
        "size": 231,
-       "sha256": "2f1987219126daa1748d961f8c7ae7a61e970984265e6a6fa91629e68252ef6a"
+       "sha256": "a9438a800c8043743571250cb756a830579a3fb46f8887f3eac70d299364b978"
       },
       {
        "path": "bmw_login.lua",
@@ -35,8 +35,8 @@
       },
       {
        "path": "main.lua",
-       "size": 24152,
-       "sha256": "768d73460301ffa0096ea268960de7f6069beadb0297d10eca7b3d2b8a3de8e3"
+       "size": 24589,
+       "sha256": "a899a12942307338c4675ee4facf2463cb1e5c28b06a1c153da543a6a7305b46"
       }
      ],
      "other_files": [
