@@ -30,18 +30,26 @@ end
 
 -------------------------------------------------------------- Bluetooth
 
+-- Is this advertisement a rear derailleur's: Shimano's service 18ef, or a
+-- name starting "RD"?
+local function derailleur(a)
+  for _, u in ipairs(a.uuids or {}) do if u == GEAR_SVC then return true end end
+  return a.name ~= nil and a.name:match("^RD") ~= nil
+end
+
 -- Scan until the derailleur is heard: the remembered one, else the
--- strongest whose name starts with "RD" (after a moment to hear them all).
+-- strongest derailleur (after a moment to hear them all). Active: the
+-- derailleur sends its name and service only in its scan response.
 local function find()
   local saved = store.get("addr")
   local best, first_at
   ble.scan(function(a)
     local mine = saved and a.addr == saved
-    if mine or (not saved and a.name and a.name:match("^RD")) then
+    if mine or (not saved and derailleur(a)) then
       if not best or mine or a.rssi > best.rssi then best = a end
       first_at = first_at or sys.millis()
     end
-  end)
+  end, { active = true })
   while not (best and (best.addr == saved or sys.millis() - first_at > 1500)) do sleep(100) end
   ble.stop_scan()
   return best
