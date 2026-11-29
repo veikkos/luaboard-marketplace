@@ -20,6 +20,7 @@ local PIC_W, PIC_H = 250, 86           -- the most the picture takes on page 1
 local FOOTER_Y = 212                   -- the bottom line: the page dots, or a problem
 local PIC_STORE_MAX = 48 * 1024        -- bytes of picture kept in `store`
 local IDLE_MS = 60 * 1000              -- back to page 1 after this long untouched
+local REDRAW_MS = 150                  -- stream values are drawn at most this soon after they come
 
 -- What the screen shows; UI and redraw() are globals for tests and the console.
 UI = { mode = "starting", page = 1, live = false, code = nil, uri = nil, code_until = nil, status = "",
@@ -270,6 +271,7 @@ end
 
 local function draw_car()
   local v = car.view(state, sys.time())
+  UI.soc = v.soc
   local main = UI.live and TEXT or SUB
   header(v)
   if UI.page == 2 then page2(v, main) else page1(v, main) end
@@ -288,6 +290,18 @@ function redraw()
   elseif UI.mode == "error" then draw_message("Can't go on", { UI.status }, WARN)
   elseif UI.mode == "car" then draw_car()
   else draw_message("Starting", {}, SUB) end
+end
+
+-- One redraw for a burst of stream values: the car sends its whole set at
+-- each event, one value per message, and a redraw for each of them used up
+-- the watchdog's second.
+local redraw_timer
+local function redraw_soon()
+  if redraw_timer then return end
+  redraw_timer = timer.after(REDRAW_MS, function()
+    redraw_timer = nil
+    redraw()
+  end)
 end
 
 ---------------------------------------------------------------- data
@@ -317,8 +331,7 @@ local function on_data(data, src)
       ts and now and string.format(", %d s old", math.floor(now - ts)) or "", unused[key] and " (not used)" or ""))
   end
   dirty = true
-  UI.soc = car.view(state, sys.time()).soc
-  redraw()
+  redraw_soon()
 end
 
 ---------------------------------------------------------------- touch
