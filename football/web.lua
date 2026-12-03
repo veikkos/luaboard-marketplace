@@ -35,7 +35,7 @@ local function describe(err)
   if err:find("tls") or err:find("ssl") or err:find("certificate") or err:find("handshake") then
     return "TLS error", false
   end
-  return "offline", false
+  return "no answer", false                  -- (refused, reset: the server's end)
 end
 
 function M.get(url, base, extra)
@@ -46,7 +46,10 @@ function M.get(url, base, extra)
   local private = {}                              -- (not to another server on a redirect)
   for k in pairs(extra or {}) do private[#private + 1] = k end
   local ok, status, body, rh = pcall(M.http.get, url, headers, { private_headers = private })
-  if not ok or not status then return nil, describe(ok and body or status) end
+  if not ok or not status then
+    if not net.online() then return nil, "offline", false end   -- (never from the error's text)
+    return nil, describe(ok and body or status)
+  end
   if status == 429 then
     return nil, "rate limit", false, math.max(5, tonumber(rh and rh["x-requestcounter-reset"]) or 60)
   end

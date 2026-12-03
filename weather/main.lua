@@ -320,7 +320,7 @@ local function fetch()
     end
     if t then wx = t end
   end
-  UI.status = err or "ok"
+  UI.status = not err and "ok" or not net.online() and "offline" or err
   UI.fetches = UI.fetches + 1
   fetching = false
   draw()
@@ -335,6 +335,9 @@ task(function()
     if last_fetch_ms == mark then fetch() end      -- else B refreshed: wait again from there
   end
 end)
+
+-- Failed offline: fetch the moment the network is back, not a minute later.
+net.on("online", function() if UI.status == "offline" then task(fetch) end end)
 
 ---------------------------------------------------------------- input
 

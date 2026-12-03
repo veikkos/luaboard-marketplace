@@ -29,7 +29,17 @@ local BASE = "luaboard/" .. ID
 local STATUS = BASE .. "/status"
 
 local temp, hum, sensor_err = nil, nil, nil
-local state, published = "connecting", 0
+local published = 0
+local client                                         -- keeps itself connected (Lua API 3)
+
+-- The link as the client and the network have it now.
+local function link()
+  if not client then return "no broker set" end
+  if client.connected then return "connected" end
+  if client.refused then return client.refused end
+  if not net.online() then return "offline" end
+  return client.error and "no broker, retrying" or "connecting"
+end
 
 ---------------------------------------------------------------- sensor
 
@@ -69,6 +79,7 @@ local function draw()
     disp.text(10, 85, "Plug an ENV IV unit into Port A", disp.GRAY)
     if sensor_err then disp.text(10, 100, sensor_err, disp.DARKGRAY) end
   end
+  local state = link()
   local col = state == "connected" and disp.GREEN or disp.ORANGE
   disp.circle(16, 168, 6, col, true)
   disp.text(30, 161, state, col, 2)
@@ -100,8 +111,6 @@ local function announce(c)
   c:publish(STATUS, "online", { retain = true })
 end
 
-local client                                         -- set once the broker answered
-
 local function publish_reading()
   if not (temp and client) then return end
   client:publish(BASE .. "/state", json.encode({
@@ -110,26 +119,18 @@ local function publish_reading()
   published = published + 1
 end
 
-task(function()
-  if not URL then state = "no broker set"; draw() return end
-  local c, err
-  repeat
-    c, err = mqtt.connect(URL, {
-      username = secret("mqtt_user"), password = secret("mqtt_pass"),
-      will = { topic = STATUS, payload = "offline", retain = true },
-      on_connect = function(cl) state = "connected"; announce(cl); draw() end,
-      on_close = function() state = "offline"; draw() end,
-    })
-    if not c then
-      state = "no broker, retrying"; draw()
-      print("mqtt: " .. err)
-      sleep(10000)
-    end
-  until c
-  client = c
-  publish_reading()                                  -- the reading taken while connecting
-  draw()
-end)
+-- The client makes the connection and keeps it: no retry code here. Until
+-- it's up, readings wait in its queue.
+if URL then
+  client = mqtt.connect(URL, {
+    username = secret("mqtt_user"), password = secret("mqtt_pass"),
+    will = { topic = STATUS, payload = "offline", retain = true },
+    on_connect = function(cl) announce(cl); draw() end,
+    on_close = function(err) print("mqtt: " .. tostring(err)); draw() end,
+  })
+end
+net.on("offline", function() draw() end)
+net.on("online", function() draw() end)
 
 -- Measure now and every EVERY_S seconds. Once connected, publish each
 -- reading; while the link is down, the client queues them.

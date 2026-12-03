@@ -34,14 +34,17 @@ local function describe(err)
   if err:find("tls") or err:find("ssl") or err:find("certificate") or err:find("handshake") then
     return "TLS error", false
   end
-  return "offline", false
+  return "no answer", false                  -- (refused, reset: the server's end)
 end
 
 function M.get(url, base)
   url = M.resolve(url, base)
   if not url then return nil, "bad url", true end
   local ok, status, body = pcall(M.http.get, url, HEADERS)
-  if not ok or not status then return nil, describe(ok and body or status) end
+  if not ok or not status then
+    if not net.online() then return nil, "offline", false end   -- (never from the error's text)
+    return nil, describe(ok and body or status)
+  end
   if status ~= 200 then return nil, "HTTP " .. status, status >= 400 and status < 500 end
   return body
 end

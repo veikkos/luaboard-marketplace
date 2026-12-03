@@ -1,8 +1,8 @@
 {
   "title": "Spot Price Finland",
   "description": "Electricity spot price in Finland, c/kWh incl. VAT, today and tomorrow. Data: porssisahko.net",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "author": "Veikko",
   "license": "MIT",
-  "lua_api": 1
+  "lua_api": 3
 }

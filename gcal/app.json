@@ -1,8 +1,8 @@
 {
   "title": "Google Calendar",
   "description": "Your next meetings from Google Calendar, quietly; a pulsing red banner when a reminder comes due.",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "author": "Veikko",
   "license": "MIT",
-  "lua_api": 1
+  "lua_api": 3
 }

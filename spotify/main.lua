@@ -233,7 +233,7 @@ end
 local function refresh()
   local p, err = sp:player()
   if p == nil then
-    status = err
+    status = net.online() and err or "offline"
     draw_info()
     return
   end
@@ -328,6 +328,6 @@ draw_all()
 task(function()
   while true do
     refresh()
-    sleep(2000)
+    if status == "offline" then net.wait_online() else sleep(2000) end
   end
 end)

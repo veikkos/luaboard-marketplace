@@ -269,7 +269,7 @@ local function fetch()
   last_fetch_ms = sys.millis()
   local st, body, headers = http.get(API .. "latest-prices.json", { ["Accept"] = "application/json" })
   if not st then
-    status = "no connection"
+    status = net.online() and "no answer" or "offline"
   elseif st == 429 then
     status = "busy, retrying"
   elseif st ~= 200 then
@@ -319,6 +319,9 @@ task(function()
     if last_fetch_ms == mark then fetch() end      -- else B refreshed: wait again from there
   end
 end)
+
+-- Failed offline: fetch the moment the network is back, not a minute later.
+net.on("online", function() if status == "offline" then task(fetch) end end)
 
 ---------------------------------------------------------------- input
 

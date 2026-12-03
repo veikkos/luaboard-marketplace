@@ -260,7 +260,7 @@ local function poll()
     UI.reviews = gh:review_requests() or UI.reviews
     UI.updated = hhmm()
   end
-  UI.status = ok and "ok" or (err or "failed")
+  UI.status = ok and "ok" or not net.online() and "offline" or (err or "failed")
   UI.polls = UI.polls + 1
   polling = false
   if not logging_in then draw_all() end
@@ -337,3 +337,6 @@ task(function()
     if last_poll_ms == mark then poll() end         -- else B polled: wait again from there
   end
 end)
+
+-- Failed offline: poll the moment the network is back, not a minute later.
+net.on("online", function() if UI.status == "offline" then task(poll) end end)

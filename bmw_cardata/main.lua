@@ -456,7 +456,7 @@ local function connect(tok)
     refused_msg = bad_pw and REFUSED_LOGIN_MSG or REFUSED_MSG
     if sys.millis() - refused_since >= 5 * 60 * 1000 then UI.status = refused_msg end
   else
-    UI.status = "offline"
+    UI.status = net.online() and err:sub(1, 36) or "offline"
     print("bmw: stream: " .. err)
   end
   redraw()
@@ -544,8 +544,15 @@ end
 local function short(why)
   why = tostring(why)
   if why == "daily limit" then return "BMW's daily API limit reached" end
-  if why:find("cannot", 1, true) or why:find("timeout", 1, true) then return "offline" end
+  if not net.online() then return "offline" end   -- (never from the error's text)
   return why:sub(1, 36)
+end
+
+-- Offline: say so and wait for the network (or a log out), not a back-off.
+local function wait_network()
+  UI.status = "offline"
+  redraw()
+  while not logout_req and not net.wait_online(250) do end
 end
 
 -- Sleep `ms`, or until a log out is asked for.
@@ -582,6 +589,9 @@ local function main()
           UI.mode, UI.status = "error", "No car on this BMW account. The car's primary user has to log in."
           redraw()
           pause(math.huge)
+        elseif not net.online() then
+          wait_network()
+          retry = RETRY_MIN
         else
           UI.status = short(why)
           print("bmw: " .. tostring(why))
@@ -596,11 +606,15 @@ local function main()
           UI.refreshes = UI.refreshes + 1
         end
         local wait = 0
-        if client and not client.connected then          -- dropped: wait before the next connect
+        if client and not client.connected and not net.online() then
+          client, client_tok = nil, nil                  -- dropped with the network: wait for it, next round
+        elseif client and not client.connected then      -- dropped: wait before the next connect
           client, client_tok = nil, nil
           if sys.millis() - up_at >= 60000 then stream_delay = 3000 end
           wait = stream_delay
           stream_delay = math.min(stream_delay * 2, 60000)
+        elseif not client and not net.online() then
+          wait_network()
         elseif not client then
           client, wait = connect(tok)
           client_tok = client and tok or nil
@@ -616,8 +630,11 @@ local function main()
       redraw()
       new_code = false
       while not new_code do sleep(100) end
+    elseif kind == "network" and not net.online() then
+      wait_network()
+      retry = RETRY_MIN
     elseif kind == "network" then
-      UI.status = "offline"
+      UI.status = short(err)
       print("bmw: login: " .. tostring(err))
       redraw()
       pause(retry)

@@ -414,9 +414,14 @@ timer.every(1000, function()             -- the clock, and the estimated minutes
   end
 end)
 
+-- Offline: say so, wait for the network, and fetch the moment it's back.
+net.on("offline", function() UI.status = "offline"; draw() end)
+net.on("online", function() force = true end)
+
 draw()
 task(function()
   while true do
+    if not net.online() then net.wait_online() end
     if sys.millis() >= paused_until and (force or sys.millis() >= next_ms) then
       force = false
       fetch()

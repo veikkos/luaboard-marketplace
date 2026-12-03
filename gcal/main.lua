@@ -110,12 +110,15 @@ task(function()
       else
         fetch_err = err
         print("gcal: " .. tostring(err))
-        if UI.logins > logins and not cal:logged_in() then
+        if not net.online() then
+          net.wait_online()                          -- offline: fetch the moment it's back
+          next_at = 0
+        elseif UI.logins > logins and not cal:logged_in() then
           -- asked for a login and nobody came: wait longer each time (o retries now)
           login_failed, login_failures = true, login_failures + 1
           next_at = sys.millis() + agenda.login_retry_delay(login_failures) * 1000
         else
-          failures = failures + 1                    -- network: soon, then less often
+          failures = failures + 1                    -- the service: soon, then less often
           next_at = sys.millis() + agenda.retry_delay(failures) * 1000
         end
       end
@@ -129,16 +132,20 @@ end)
 local function status_text()
   if not CLIENT_ID then return "set gcal_client, gcal_secret: luaboard secrets set" end
   if not sys.time() then
-    local wifi = net.wifi()
-    if wifi == "off" then return "no Wi-Fi: set it up in luaboard studio (Wi-Fi...)" end
-    if wifi == "connecting" then return "connecting to Wi-Fi..." end
+    if not net.online() then
+      if net.wifi() == "connecting" then return "connecting to Wi-Fi..." end
+      return "no network: set up Wi-Fi in luaboard studio, or run luaboard tether"
+    end
     return "waiting for the clock..."
   end
   if logging_in then return "log in from luaboard studio or run luaboard browser" end
   if login_failed then return "not logged in - press o to log in" end
   if notice then return notice end
+  if not net.online() then
+    return fetched_at and ("offline - data from " .. agenda.hhmm(fetched_at)) or "offline"
+  end
   if fetch_err then
-    return fetched_at and ("offline - data from " .. agenda.hhmm(fetched_at)) or agenda.fit("error: " .. fetch_err, 52)
+    return fetched_at and ("no answer - data from " .. agenda.hhmm(fetched_at)) or agenda.fit("error: " .. fetch_err, 52)
   end
   return ""
 end

@@ -127,6 +127,15 @@ local function locate()
   if not tv.ip then tv.ip = discover() end
 end
 
+-- The TV is found and asked on the local network, over Wi-Fi (not the
+-- USB tether): wait for Wi-Fi, not a back-off.
+local function on_wifi() return select(2, net.online()) == "wifi" end
+local function wait_wifi()
+  while not on_wifi() do
+    if net.online() then sleep(1000) else net.wait_online() end
+  end
+end
+
 local misses = 0
 local function ask_tv()
   local dev = describe(tv.ip)
@@ -144,6 +153,7 @@ end
 task(function()
   local looked = -30000
   while true do
+    wait_wifi()
     if not tv.ip then locate() end
     if tv.ip then
       ask_tv()
@@ -383,7 +393,7 @@ local function status()
 end
 
 local function hint()
-  if net.wifi() ~= "connected" then return "Needs Wi-Fi", WARN end
+  if not on_wifi() then return "Needs Wi-Fi", WARN end
   if not tv.ip then return "No Samsung TV has answered on this network yet", DIM end
   if tv.power == "on" then
     if chan_state == "allow" then return "Choose Allow on the TV, for \"" .. NAME .. "\"", WARN end
@@ -418,7 +428,7 @@ end
 local function key()
   local x, y = touch.read()
   local t = { UI.page, tv.name or "", (status()), chan_state, tostring(chan ~= nil), tostring(hint()),
-              tostring(x and key_at(x, y)), tostring(held), net.wifi() }
+              tostring(x and key_at(x, y)), tostring(held), tostring(on_wifi()) }
   for _, a in ipairs(installed) do t[#t + 1] = a.name .. (a.visible and "*" or "") end
   return table.concat(t, "|")
 end

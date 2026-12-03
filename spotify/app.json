@@ -1,8 +1,8 @@
 {
   "title": "Spotify",
   "description": "Now playing, with cover art and controls",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "author": "Veikko",
   "license": "MIT",
-  "lua_api": 1
+  "lua_api": 3
 }

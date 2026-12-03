@@ -377,7 +377,7 @@ local function fetch()
       if got then bars, chart_day, bars_ms = got, day, sys.millis() end
     end
   end
-  UI.status = err or "ok"
+  UI.status = not err and "ok" or not net.online() and "offline" or err
   UI.fetches = UI.fetches + 1
   force, fetching = false, false
   next_ms = sys.millis() + (err and RETRY_MS or next_delay(UI.state))
@@ -423,6 +423,10 @@ end)
 draw()
 task(function()
   while true do
+    if UI.status == "offline" then
+      net.wait_online()                            -- the moment it's back, not after RETRY_MS
+      next_ms = 0                                  -- (not force: that also fetches the chart again)
+    end
     if force or sys.millis() >= next_ms then fetch() end
     sleep(250)
   end

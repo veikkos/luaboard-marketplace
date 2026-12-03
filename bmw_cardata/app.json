@@ -1,8 +1,8 @@
 {
   "title": "BMW CarData",
   "description": "Your BMW's charge, range and charging state, live from BMW's CarData stream. Not affiliated with BMW.",
-  "version": "1.2.1",
+  "version": "1.3.0",
   "author": "Veikko",
   "license": "MIT",
-  "lua_api": 1
+  "lua_api": 3
 }
