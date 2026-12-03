@@ -12,7 +12,7 @@ next page (or the buttons A and C).
 - Camera: the camera's live picture. A tap on it mirrors it, and back. The
   round button saves a photo on the SD card (`photo_1.jpg`, `photo_2.jpg`
   and so on, 320x240). Without a card the page says so in red, and the
-  button is grey. The card has to be FAT32.
+  button is grey. The card has to be FAT16 or FAT32.
 
 ![sensors](img/screenshot.png)
 

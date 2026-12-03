@@ -57,8 +57,8 @@ The checks refuse an app past these, since boards would leave it out.
   app that needs setup, in four lines of 26 beside a QR code (its
   Marketplace page). Every character counts as one, `ä` and `W` too: the
   font gives each the same width.
-- The board keeps at most 31 bytes of `title` and `author` and 23 of
-  `license` (UTF-8: `ä` is two). The checks refuse text that the board
+- The board keeps at most 31 bytes of `title` and `author`, 23 of
+  `license` and 432 of `description` (UTF-8: `ä` is two). The checks refuse text that the board
   would cut, and a description that doesn't fit its lines.
 
 ## Licensing

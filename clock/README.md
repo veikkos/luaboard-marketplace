@@ -6,8 +6,9 @@ on or off. By touch, swipe right and left for the faces. The hints go after
 5 seconds, and touching the screen or a button brings them back: a tap on
 one does the same as its button.
 
-The device gets the time from the network once it's on Wi-Fi, and after
-that also from the board's clock chip.
+The device gets the time from the network once it's on Wi-Fi, or from the
+computer over the USB tether, and after that also from the board's clock
+chip.
 
 ![digital face](img/screenshot.png) ![analog face](img/analog.png)
 

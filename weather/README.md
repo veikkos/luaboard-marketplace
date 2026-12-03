@@ -53,6 +53,7 @@ no key and is meant for non-commercial use. The data is under
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), so the screen
 credits it. The app asks for it every 15 minutes, as often as Open-Meteo
 updates the current values, and every minute after a failed fetch.
+Offline, it fetches again the moment the network is back.
 
 Temperatures are in °C, wind in m/s, rain in mm. Times are the place's own,
 from Open-Meteo's reply, whatever the device's time zone.

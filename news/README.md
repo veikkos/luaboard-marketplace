@@ -51,8 +51,9 @@ name instead. A feed itself can be up to 256 KB.
 
 The feed is fetched every 5 minutes while the app runs, which is as often as
 many sites ask feed readers to. If a refresh fails, the stories already
-shown stay, the reason shows in the top bar ("offline", "timed out",
-"HTTP 503" and the like), and the app tries again in a minute. Pictures that
+shown stay and the reason shows in the top bar ("offline", "no answer",
+"timed out", "HTTP 503" and the like). Offline, the app fetches again the
+moment the network is back. Otherwise it tries again in a minute. Pictures that
 didn't load while offline come after the next good refresh.
 
 A feed's stories and pictures belong to the site that publishes it, under

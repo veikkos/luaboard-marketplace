@@ -1,8 +1,7 @@
 # luaboard marketplace
 
-luaboard and its marketplace are a work in progress. For now luaboard runs
-only in the simulator, and the release for the real board is near. Things
-change and break without notice.
+luaboard and its marketplace are a work in progress. Things change and break
+without notice.
 
 Apps for [luaboard](https://github.com/veikkos/luaboard), Lua 5.4 on the
 M5Stack CoreS3, CoreS3 Lite and CoreS3 SE. Each folder is one app, with a

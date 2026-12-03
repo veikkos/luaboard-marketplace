@@ -16,9 +16,10 @@ volume down and up, and B is mute.
 
 ## Setup
 
-It needs firmware with Lua API 2, a Samsung TV with Tizen whose remote
-channel uses Samsung's "SmartViewSDK Root CA G2" certificate, and the board
-on the same network as the TV. It has been used with a 2023 model (S90C).
+It needs firmware with Lua API 3 (luaboard 1.5.0), a Samsung TV with Tizen
+whose remote channel uses Samsung's "SmartViewSDK Root CA G2" certificate,
+and the board on the same Wi-Fi network as the TV. The USB tether doesn't
+reach the TV. It has been used with a 2023 model (S90C).
 Older models may use another certificate: the app then says so.
 
 Get it from Marketplace on the board. Or, with the app's folder on a computer

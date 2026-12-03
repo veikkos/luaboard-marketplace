@@ -50,7 +50,7 @@ screen, at the time it was started with, ready to start again with B.
 In the app's `store`: the time set (`last`), the last four started
 (`recent`) and the running or paused timer (`run`). They survive leaving
 the app, reboots and firmware updates. *Clear data* in the app's options
-(hold B on it in the menu) forgets them.
+(hold the app in the menu, or B on it on an SE) forgets them.
 
 A paused timer is kept as the time left. A running one is kept as the clock
 time it ends, so it needs the clock (`sys.time()`): from the network, or
@@ -64,7 +64,7 @@ turned off by hand.
 ## On battery
 
 The timer saves the battery while it waits. The screen follows the
-device's Screen off setting, and when the time is up the alarm turns it
+device's Sleep after setting, and when the time is up the alarm turns it
 back on. Once the device is asleep with a minute or more left, the timer
 turns the device off altogether and has it turn itself on again a few
 seconds before the end (a minute or two before, for waits over four

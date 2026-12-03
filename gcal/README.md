@@ -55,8 +55,8 @@ client ID and secret, so set those again after it.
 - Declined, all-day and "free" events are left out.
 - An "at time of event" notification stays up for 5 minutes after the start.
 - A dismissal survives an app restart. A moved meeting alerts again.
-- Alerts show only while the app runs, so make it the autostart app (hold B
-  on it in the menu, then Autostart).
+- Alerts show only while the app runs, so make it the autostart app (hold it
+  in the menu, or B on it on an SE, then Autostart).
 
 ## Buttons
 
