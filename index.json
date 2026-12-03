@@ -9,6 +9,55 @@
    "needs_setup": true,
    "versions": [
     {
+     "version": "1.3.0",
+     "lua_api": 3,
+     "commit": "ca04e6c3e1d5fcfcb1ac0affd3db75926ce93854",
+     "files": [
+      {
+       "path": "app.json",
+       "size": 231,
+       "sha256": "f3990f61f068e87d3f00fc9dc084cdb440a6eefbd68f4e598d2a2834c36f7b3e"
+      },
+      {
+       "path": "bmw_login.lua",
+       "size": 6312,
+       "sha256": "de673c534ff3b93a3270fab94d6cd38d989ae681034d33c51c850245b446953f"
+      },
+      {
+       "path": "car.lua",
+       "size": 14052,
+       "sha256": "a37297fb70aafe9c2bdb9b34fb517e985ed6a2928365c3866ba82fdf6ad43b09"
+      },
+      {
+       "path": "cardata.lua",
+       "size": 6772,
+       "sha256": "4e0a083e4881635b10e2d168aa121ef523ae9d7cafd15807545387551ce594b6"
+      },
+      {
+       "path": "main.lua",
+       "size": 25268,
+       "sha256": "db221db1f5611d6185ba25ecf2fb192b607082bb306f11b57f43408f6fd24fdb"
+      }
+     ],
+     "other_files": [
+      {
+       "path": "LICENSE",
+       "size": 1072,
+       "sha256": "bd3e6e0cb7d5e8e37ebe2584bbc04e55525428b7218bfee9181971fb5596c39c"
+      },
+      {
+       "path": "README.md",
+       "size": 4436,
+       "sha256": "2de4a310fd3b471c9b93e60bc3e5ad2fce51d4a4f7779a468b4ec49e8f83d812"
+      },
+      {
+       "path": "secrets.env.example",
+       "size": 141,
+       "sha256": "d1b7fdff9692926960dc7649fcf7fd649e7774526c29aebc8d5d9d111b25495a"
+      }
+     ]
+    },
+    {
      "version": "1.2.1",
      "lua_api": 1,
      "commit": "375f3cbfe7f1ad1045c1c7e2db66099742f7f8a1",
@@ -191,6 +240,55 @@
    "needs_setup": true,
    "versions": [
     {
+     "version": "1.2.0",
+     "lua_api": 3,
+     "commit": "ca04e6c3e1d5fcfcb1ac0affd3db75926ce93854",
+     "files": [
+      {
+       "path": "app.json",
+       "size": 214,
+       "sha256": "a2fcbdfd87b3c2535e3f32d8624ade01a55793726b0f32db2013724b6c3af006"
+      },
+      {
+       "path": "games.lua",
+       "size": 6810,
+       "sha256": "5445e22d3784df7e4f23f4e2635f8ec524c425373d65a0a26f222e1598f10382"
+      },
+      {
+       "path": "main.lua",
+       "size": 15130,
+       "sha256": "6069277bf9897b9ca414884a91e2f037b26f4ca71b3499b98a5eba2ce1132aae"
+      },
+      {
+       "path": "pics.lua",
+       "size": 4142,
+       "sha256": "bbac1c54298624ba1fc28fcbdcab5de132fb76897cf4d6a8963e8bbc598b3ba9"
+      },
+      {
+       "path": "web.lua",
+       "size": 2776,
+       "sha256": "709a83b2abc31cad9221b867dff678e607ed26bd42f9e0b20692b1e12e697a2b"
+      }
+     ],
+     "other_files": [
+      {
+       "path": "LICENSE",
+       "size": 1072,
+       "sha256": "bd3e6e0cb7d5e8e37ebe2584bbc04e55525428b7218bfee9181971fb5596c39c"
+      },
+      {
+       "path": "README.md",
+       "size": 4169,
+       "sha256": "b8e5295d8e60b28d66fd0daa8f1618385a8587ccb2a8dee52fe494d2d822040d"
+      },
+      {
+       "path": "secrets.env.example",
+       "size": 338,
+       "sha256": "4b6a7211e44f734852734eddc7a70d9aa9e0e95255670c309172c311a5643e45"
+      }
+     ]
+    },
+    {
      "version": "1.1.0",
      "lua_api": 1,
      "commit": "a79de8857f4358c479b2e3c3a1d6cac3f1f66728",
@@ -249,6 +347,50 @@
    "needs_setup": true,
    "versions": [
     {
+     "version": "1.2.0",
+     "lua_api": 3,
+     "commit": "ca04e6c3e1d5fcfcb1ac0affd3db75926ce93854",
+     "files": [
+      {
+       "path": "agenda.lua",
+       "size": 6739,
+       "sha256": "edc78dd06df735bb54fe5046a2991455c111d5cff273d9cf1fd8c86d957fcf7c"
+      },
+      {
+       "path": "app.json",
+       "size": 231,
+       "sha256": "c901bd2bf7b98fde39ecc27bda67d5aa454dfa17ea81995f8d2d97cf13564d6b"
+      },
+      {
+       "path": "gcal.lua",
+       "size": 3898,
+       "sha256": "59ee0fb7d27a8db5589361ddc96343b1667c05c3366016edc38a7226be86ac47"
+      },
+      {
+       "path": "main.lua",
+       "size": 14312,
+       "sha256": "0fe740a2072330fcc330126f5d6a27348c157046cf31a399b3959ac7f1a1a192"
+      }
+     ],
+     "other_files": [
+      {
+       "path": "LICENSE",
+       "size": 1072,
+       "sha256": "bd3e6e0cb7d5e8e37ebe2584bbc04e55525428b7218bfee9181971fb5596c39c"
+      },
+      {
+       "path": "README.md",
+       "size": 3904,
+       "sha256": "1cae3c065dcf8d36199efed84f1ed2f2e0f326b1fed1ecf306bbfb229c260fbf"
+      },
+      {
+       "path": "secrets.env.example",
+       "size": 183,
+       "sha256": "a97cd9daadfee1ef39ed1e5027c144217dff61b0a4dc64b45b2dddcc7524f426"
+      }
+     ]
+    },
+    {
      "version": "1.1.0",
      "lua_api": 1,
      "commit": "a79de8857f4358c479b2e3c3a1d6cac3f1f66728",
@@ -302,6 +444,45 @@
    "needs_setup": true,
    "versions": [
     {
+     "version": "1.2.0",
+     "lua_api": 3,
+     "commit": "ca04e6c3e1d5fcfcb1ac0affd3db75926ce93854",
+     "files": [
+      {
+       "path": "app.json",
+       "size": 218,
+       "sha256": "7a1530deef00f3ad39a6aa0ce7c4ced69192218a6954155072ee8cabf9bba90f"
+      },
+      {
+       "path": "github.lua",
+       "size": 5894,
+       "sha256": "134012ddc6d410f800d74bb5d90c8df16526f785829152d82dc162cab31e4296"
+      },
+      {
+       "path": "main.lua",
+       "size": 11993,
+       "sha256": "408ab0ab8d4a63e929ae5b321acdb69d81b983a63fbb3901f867b2e4c21e404e"
+      }
+     ],
+     "other_files": [
+      {
+       "path": "LICENSE",
+       "size": 1072,
+       "sha256": "bd3e6e0cb7d5e8e37ebe2584bbc04e55525428b7218bfee9181971fb5596c39c"
+      },
+      {
+       "path": "README.md",
+       "size": 4226,
+       "sha256": "421d65e7c69edd061a44af626bd6f49e23939d8f6e0aad521db73de9a427438d"
+      },
+      {
+       "path": "secrets.env.example",
+       "size": 314,
+       "sha256": "e0c60c26b338657907ee277fb4b86ccddf3e362fd8ab5a945fbf5c98782d9373"
+      }
+     ]
+    },
+    {
      "version": "1.1.0",
      "lua_api": 1,
      "commit": "a79de8857f4358c479b2e3c3a1d6cac3f1f66728",
@@ -349,6 +530,40 @@
    "license": "MIT",
    "needs_setup": true,
    "versions": [
+    {
+     "version": "1.1.0",
+     "lua_api": 3,
+     "commit": "ca04e6c3e1d5fcfcb1ac0affd3db75926ce93854",
+     "files": [
+      {
+       "path": "app.json",
+       "size": 211,
+       "sha256": "cc537dda64ec75e165bc7b0aad16cf05d6b8b4ddd4766ab476b4600e42adc904"
+      },
+      {
+       "path": "main.lua",
+       "size": 5436,
+       "sha256": "b118f18dcb36c9f8a736ccb7ff5cdd36e370f2b33cabf81b638cefe2453f24e4"
+      }
+     ],
+     "other_files": [
+      {
+       "path": "LICENSE",
+       "size": 1072,
+       "sha256": "bd3e6e0cb7d5e8e37ebe2584bbc04e55525428b7218bfee9181971fb5596c39c"
+      },
+      {
+       "path": "README.md",
+       "size": 2031,
+       "sha256": "4f9c010afab5ad53679bea3a9f8997e3ebca38b2d64755e16306c89acdd7bd09"
+      },
+      {
+       "path": "secrets.env.example",
+       "size": 272,
+       "sha256": "2edb180736d73e217d05f1232eb3a4da8e05e6269fc6780a6aedf4afcf887d55"
+      }
+     ]
+    },
     {
      "version": "1.0.2",
      "lua_api": 1,
@@ -474,6 +689,60 @@
    "needs_setup": true,
    "versions": [
     {
+     "version": "1.2.0",
+     "lua_api": 3,
+     "commit": "ca04e6c3e1d5fcfcb1ac0affd3db75926ce93854",
+     "files": [
+      {
+       "path": "app.json",
+       "size": 206,
+       "sha256": "cce7280744098a7853ada73e3e5f30c886cbd06492aed69468b964a7bf1a4f7c"
+      },
+      {
+       "path": "feed.lua",
+       "size": 6058,
+       "sha256": "134d2b407c42499987ca2004997f60201de0a6bd5b59cad2ad9ca0cd346f6a5f"
+      },
+      {
+       "path": "main.lua",
+       "size": 14093,
+       "sha256": "f095d8eacac1a1a6d3c0722a2fef619974ee79b44502ce67ae01955e7c9f9202"
+      },
+      {
+       "path": "pics.lua",
+       "size": 8315,
+       "sha256": "5811275422b072238c83f02e5ff2ee5f229ef0f5a8ea6392467a8b6705c4ad94"
+      },
+      {
+       "path": "web.lua",
+       "size": 2270,
+       "sha256": "3f9590e21c225412c0414c5b8e00303ee7e8bb11064fa715761fc5a9866adffc"
+      },
+      {
+       "path": "wrap.lua",
+       "size": 880,
+       "sha256": "5c3b265d0fe2431e48bef14664f23b8aac8074b9b76ff1584a962e75e486b520"
+      }
+     ],
+     "other_files": [
+      {
+       "path": "LICENSE",
+       "size": 1072,
+       "sha256": "bd3e6e0cb7d5e8e37ebe2584bbc04e55525428b7218bfee9181971fb5596c39c"
+      },
+      {
+       "path": "README.md",
+       "size": 3342,
+       "sha256": "6de0f9a49e718c7cf10bdbcd91b51960d65390d542664c8ada7bb2e592f42f89"
+      },
+      {
+       "path": "secrets.env.example",
+       "size": 170,
+       "sha256": "5ee144bb9b460a4bd11b0d394f5e30388cfa4247b20b6818055791fd7664fb27"
+      }
+     ]
+    },
+    {
      "version": "1.1.0",
      "lua_api": 1,
      "commit": "a79de8857f4358c479b2e3c3a1d6cac3f1f66728",
@@ -574,6 +843,40 @@
    "license": "MIT",
    "needs_setup": false,
    "versions": [
+    {
+     "version": "1.1.0",
+     "lua_api": 3,
+     "commit": "ca04e6c3e1d5fcfcb1ac0affd3db75926ce93854",
+     "files": [
+      {
+       "path": "app.json",
+       "size": 217,
+       "sha256": "706f47ae8748c05f6d87d20604c3ca672ccd963f52508cd92f119736d4b7a354"
+      },
+      {
+       "path": "main.lua",
+       "size": 18249,
+       "sha256": "7acc37920b9d685d00520a31bce4b009140545db3b182cd3767c81a50f6ea846"
+      }
+     ],
+     "other_files": [
+      {
+       "path": "LICENSE",
+       "size": 1072,
+       "sha256": "bd3e6e0cb7d5e8e37ebe2584bbc04e55525428b7218bfee9181971fb5596c39c"
+      },
+      {
+       "path": "README.md",
+       "size": 2829,
+       "sha256": "67bd0e0d4433d0866afcbd527af8c9ababbf73a8498d60f2ef0f6de07a63e491"
+      },
+      {
+       "path": "secrets.env.example",
+       "size": 202,
+       "sha256": "46a692dc3147e2be54c5f4d5e46fbdfce5c7de7b5b20d59119879b80271fba0c"
+      }
+     ]
+    },
     {
      "version": "1.0.0",
      "lua_api": 2,
@@ -685,6 +988,35 @@
    "needs_setup": false,
    "versions": [
     {
+     "version": "1.2.0",
+     "lua_api": 3,
+     "commit": "ca04e6c3e1d5fcfcb1ac0affd3db75926ce93854",
+     "files": [
+      {
+       "path": "app.json",
+       "size": 230,
+       "sha256": "dab557e99ca1c256dc2110265ca4be0ec29b6250db443c0b3160069d39f2fefc"
+      },
+      {
+       "path": "main.lua",
+       "size": 13191,
+       "sha256": "082299a6d9d312ec4484fb85db980c12dd91b46e195ca88faeade8a88395cf1b"
+      }
+     ],
+     "other_files": [
+      {
+       "path": "LICENSE",
+       "size": 1072,
+       "sha256": "bd3e6e0cb7d5e8e37ebe2584bbc04e55525428b7218bfee9181971fb5596c39c"
+      },
+      {
+       "path": "README.md",
+       "size": 2287,
+       "sha256": "56b19dcdac2b9f5f952ffee0f4c50563561bb33d4be42baa20ccbb3356ec8064"
+      }
+     ]
+    },
+    {
      "version": "1.1.0",
      "lua_api": 1,
      "commit": "a79de8857f4358c479b2e3c3a1d6cac3f1f66728",
@@ -722,6 +1054,45 @@
    "license": "MIT",
    "needs_setup": true,
    "versions": [
+    {
+     "version": "1.1.0",
+     "lua_api": 3,
+     "commit": "ca04e6c3e1d5fcfcb1ac0affd3db75926ce93854",
+     "files": [
+      {
+       "path": "app.json",
+       "size": 166,
+       "sha256": "a1e0d4553a9c5ca603d7a0dd10a238c3739a4bbb8bed8633bba4a06be29762fe"
+      },
+      {
+       "path": "main.lua",
+       "size": 11279,
+       "sha256": "f2c38ac142b68b6aa61f11bbca37cf9c50c4b307ccaaeb541059edfa43149713"
+      },
+      {
+       "path": "spotify.lua",
+       "size": 4592,
+       "sha256": "669e3e316f7dcd98d2af16de60708a5b859f9e67c9e947334e96dba719d36ab7"
+      }
+     ],
+     "other_files": [
+      {
+       "path": "LICENSE",
+       "size": 1072,
+       "sha256": "bd3e6e0cb7d5e8e37ebe2584bbc04e55525428b7218bfee9181971fb5596c39c"
+      },
+      {
+       "path": "README.md",
+       "size": 2243,
+       "sha256": "fda1f1f2b5c84ed4bb6ae96c6482fafe26315b51ec83d82db66509e7daba3035"
+      },
+      {
+       "path": "secrets.env.example",
+       "size": 180,
+       "sha256": "fa6b1b0e08b70227aed98542cd68ed7c8ff7dd7f980ddf3a44a621299eed36ad"
+      }
+     ]
+    },
     {
      "version": "1.0.2",
      "lua_api": 1,
@@ -770,6 +1141,40 @@
    "license": "MIT",
    "needs_setup": true,
    "versions": [
+    {
+     "version": "1.2.0",
+     "lua_api": 3,
+     "commit": "ca04e6c3e1d5fcfcb1ac0affd3db75926ce93854",
+     "files": [
+      {
+       "path": "app.json",
+       "size": 224,
+       "sha256": "5dd53bdb137ebd90948d4bc4fbf8d31713925fcbcc784ab911fcebc6be39a32d"
+      },
+      {
+       "path": "main.lua",
+       "size": 16937,
+       "sha256": "32316586c08702a7cd0fc5f146ed5b97976d38bcbcf28038d1326a72c970bc64"
+      }
+     ],
+     "other_files": [
+      {
+       "path": "LICENSE",
+       "size": 1072,
+       "sha256": "bd3e6e0cb7d5e8e37ebe2584bbc04e55525428b7218bfee9181971fb5596c39c"
+      },
+      {
+       "path": "README.md",
+       "size": 3552,
+       "sha256": "b804a0a7b73105fd88fe9b4e843534781509087844938c152ba01ff4d9f9d9ab"
+      },
+      {
+       "path": "secrets.env.example",
+       "size": 278,
+       "sha256": "7b284ccdf700059fd901facfa37b50d6d0d7cfd710aa076e2c3d2f14ac1b876e"
+      }
+     ]
+    },
     {
      "version": "1.1.0",
      "lua_api": 1,
@@ -851,6 +1256,40 @@
    "license": "MIT",
    "needs_setup": false,
    "versions": [
+    {
+     "version": "1.2.0",
+     "lua_api": 3,
+     "commit": "ca04e6c3e1d5fcfcb1ac0affd3db75926ce93854",
+     "files": [
+      {
+       "path": "app.json",
+       "size": 216,
+       "sha256": "80f2c3a965a5ec74a414c343a95e6b547f789445c6f835013f72a82017f5c6e4"
+      },
+      {
+       "path": "main.lua",
+       "size": 15580,
+       "sha256": "9047c9e1843bc9d42ed6e253381fa4c15e6b7bd7bfc676dbf12d80b280a95815"
+      }
+     ],
+     "other_files": [
+      {
+       "path": "LICENSE",
+       "size": 1072,
+       "sha256": "bd3e6e0cb7d5e8e37ebe2584bbc04e55525428b7218bfee9181971fb5596c39c"
+      },
+      {
+       "path": "README.md",
+       "size": 2638,
+       "sha256": "8eda452745336558bb90abf30298ba55c3728955a4674081db94e16af07b6c58"
+      },
+      {
+       "path": "secrets.env.example",
+       "size": 224,
+       "sha256": "a36866872758c27ef23a41b8f7ef0b203cdcea76ab86e59cde5e2a48d20fee42"
+      }
+     ]
+    },
     {
      "version": "1.1.1",
      "lua_api": 1,
